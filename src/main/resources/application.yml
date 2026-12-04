@@ -1,0 +1,43 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: credit-risk-scoring-api-java
+
+# Scorecard calibration. Same constants as the Python scoring engine this
+# API mirrors, so both engines answer with the same score for the same
+# application. A risk officer audits the model by reading this file.
+scorecard:
+  base-score: 600
+  pdo: 40
+  target-odds: 10
+  annual-rate: 0.35
+  logit-intercept: -1.8
+  dti-high: 0.50
+  dti-high-weight: 1.35
+  dti-mid: 0.40
+  dti-mid-weight: 0.70
+  dti-low: 0.25
+  dti-low-weight: -0.55
+  mora-severe-days: 90
+  mora-severe-weight: 2.20
+  mora-mild-days: 30
+  mora-mild-weight: 1.10
+  mora-clean-weight: -0.60
+  history-long-months: 36
+  history-long-weight: -0.50
+  history-short-months: 12
+  history-short-weight: 0.45
+  stability-long-months: 24
+  stability-long-weight: -0.40
+  stability-short-months: 6
+  stability-short-weight: 0.50
+  lgd-default: 0.45
+  pd-originacion-default: 0.03
+  reject-score: 520
+  auto-score: 680
+  auto-dti-max: 0.35
+  conditional-score: 580
+  conditional-dti-max: 0.45
+  reject-dti: 0.60

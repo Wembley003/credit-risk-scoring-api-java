@@ -115,7 +115,10 @@ public class ScoringService {
      * down (safer). The weights are calibrated, not guessed - a DTI above
      * 50% adds 1.35 to the logit because, historically, that is how much
      * more often those borrowers default. The bands are step functions on
-     * purpose: underwriting wants thresholds a human can explain.
+     * purpose: underwriting wants thresholds a human can explain. The
+     * intercept (-1.2069) is the one recalibrated 4 Dec 2026 on real
+     * LendingClub loans; the weights were kept, because the recalibration
+     * is a level correction, not a new model.
      */
     double logit(ScoreRequest req, double dti) {
         double logit = props.getLogitIntercept();

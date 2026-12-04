@@ -13,7 +13,7 @@ import jakarta.validation.constraints.PositiveOrZero;
  *
  * Field names are deliberately the same snake_case keys the Python scoring
  * engine uses, so the two engines accept the same JSON and answer with the
- * same numbers. An application that scores 658 in Python scores 658 here.
+ * same numbers. An application that scores 623 in Python scores 623 here.
  * lgd_severidad and pd_originacion are optional: when absent, the calibrated
  * defaults (45% LGD, 3% origination PD) apply, exactly as in the Python engine.
  */

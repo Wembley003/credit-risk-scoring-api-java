@@ -45,10 +45,10 @@ class ScoringControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(REFERENCE_APPLICATION))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.score").value(658))
-                .andExpect(jsonPath("$.probabilidad_default_12m_pct").value(3.56))
-                .andExpect(jsonPath("$.ifrs9_stage").value("STAGE_1_PERFORMING_12M"))
-                .andExpect(jsonPath("$.expected_loss_ecl_mxn").value(2881.27))
+                .andExpect(jsonPath("$.score").value(623))
+                .andExpect(jsonPath("$.probabilidad_default_12m_pct").value(6.26))
+                .andExpect(jsonPath("$.ifrs9_stage").value("STAGE_2_LIFETIME_SICR"))
+                .andExpect(jsonPath("$.expected_loss_ecl_mxn").value(9818.83))
                 .andExpect(jsonPath("$.decision").value("APROBADO_CONDICIONADO"))
                 .andExpect(jsonPath("$.monto_maximo_sugerido").value(180000.0));
     }
@@ -120,8 +120,8 @@ class ScoringControllerTest {
                         .content(batch))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(2))
-                .andExpect(jsonPath("$[0].score").value(658))
-                .andExpect(jsonPath("$[1].score").value(349))
+                .andExpect(jsonPath("$[0].score").value(623))
+                .andExpect(jsonPath("$[1].score").value(315))
                 .andExpect(jsonPath("$[1].decision").value("RECHAZADO"));
     }
 

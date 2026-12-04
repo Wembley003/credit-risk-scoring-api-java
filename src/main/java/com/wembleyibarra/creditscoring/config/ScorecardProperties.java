@@ -11,6 +11,12 @@ import org.springframework.stereotype.Component;
  * of the Python scoring engine this API mirrors, so both engines answer
  * with the same score for the same application. Change a weight here and
  * the whole API re-prices; change it in code and nobody can find it.
+ *
+ * Recalibrated 4 Dec 2026 on real LendingClub loans (see
+ * docs/recalibration-2026-12-04.md): intercept only, -1.8 to -1.2069.
+ * The band weights below are the original ones, kept on purpose - the
+ * recalibration is a level correction, not a new model, and it matches
+ * the ADK agent's published recalibration for the whole credit column.
  */
 @Component
 @ConfigurationProperties(prefix = "scorecard")
@@ -25,7 +31,7 @@ public class ScorecardProperties {
     /** Annual nominal rate used to build the monthly instalment (35%). */
     private double annualRate = 0.35;
     /** Logit intercept: the prior before any evidence is weighed. */
-    private double logitIntercept = -1.8;
+    private double logitIntercept = -1.2069;
 
     private double dtiHigh = 0.50;
     private double dtiHighWeight = 1.35;
@@ -50,7 +56,10 @@ public class ScorecardProperties {
     private int stabilityShortMonths = 6;
     private double stabilityShortWeight = 0.50;
 
-    /** Loss given default when the request does not state one (45%). */
+    /** Loss given default when the request does not state one (45%).
+     * The contract default shared with the Python engine and the ADK
+     * agent; the observed LGD of the calibration portfolio is 46.26%
+     * (see docs/recalibration-2026-12-04.md for the definition). */
     private double lgdDefault = 0.45;
     /** Origination PD when the request does not state one (3%). */
     private double pdOriginacionDefault = 0.03;

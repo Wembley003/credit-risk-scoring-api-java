@@ -8,12 +8,22 @@ spring:
 # Scorecard calibration. Same constants as the Python scoring engine this
 # API mirrors, so both engines answer with the same score for the same
 # application. A risk officer audits the model by reading this file.
+#
+# Recalibrated 4 Dec 2026 on real LendingClub data (see
+# docs/recalibration-2026-12-04.md). The recalibration is a level
+# correction only: the intercept moved from -1.8 to -1.2069 so the mean
+# predicted PD on the 50,000 real loans matches the observed default
+# rate (13.17% predicted before, 19.41% observed). The band weights and
+# the decision thresholds (520/580/680) are untouched, because a score of
+# 680 still means the same thing (PD 2.44%). This matches the ADK agent's
+# published recalibration (credit-risk-agent-adk, commit 69aecf45), which
+# is the reference for the whole credit column.
 scorecard:
   base-score: 600
   pdo: 40
   target-odds: 10
   annual-rate: 0.35
-  logit-intercept: -1.8
+  logit-intercept: -1.2069
   dti-high: 0.50
   dti-high-weight: 1.35
   dti-mid: 0.40
